@@ -40,15 +40,36 @@
     <div class="flow">User request (desktop / Telegram experiment)<br>↓<br>Bionic agent orchestration<br>↓<br>Qwen 3.5 4B local model<br>↓ tool call<br>Python MCP server<br>↓<br>Custom tools and returned results</div>
     <p class="small" style="margin-top:12px">Conceptual view of the current setup. Exact request routing and the Telegram path are still being refined.</p>
   </section>
-  <section><h2>MCP tools implemented</h2>
+  <section><h2>Eleven MCP tools in the Python server</h2>
+    <p>The server.py build exposed eleven tools to the agent. This list reflects the tool names recorded during development:</p>
     <ul>
       <li><strong>calculate</strong> — performs calculations.</li>
       <li><strong>read_employees</strong> — reads the employee records file.</li>
       <li><strong>get_employee</strong> — retrieves an individual employee record.</li>
       <li><strong>get_holiday_balance</strong> — retrieves an employee holiday balance.</li>
       <li><strong>add_employee</strong> — adds an employee record.</li>
+      <li><strong>get_pc_status</strong> — returns information about the local PC.</li>
+      <li><strong>list_project_files</strong> — lists project files.</li>
+      <li><strong>web_search</strong> — searches the web (DuckDuckGo was used in the recorded build).</li>
+      <li><strong>read_webpage</strong> — retrieves and reads webpage content.</li>
+      <li><strong>open_browser</strong> — opens a browser for web interaction.</li>
+      <li><strong>reddit_tech_radar</strong> — searches Reddit for technology discussions and news topics.</li>
     </ul>
-    <p style="margin-top:14px">A browser MCP tool was also tested against example websites, including Example.com and Wikipedia. Email and wider research integrations have been explored, but are not presented as fully reliable or production-ready features.</p>
+    <p class="small" style="margin-top:12px">These are tools exposed by the recorded server.py version; individual tools and integrations still need end-to-end retesting before being described as production-ready.</p>
+  </section>
+  <section><h2>Reddit technology research and freshness problem</h2>
+    <p>One intended use was a technology radar: searching relevant Reddit communities for cybersecurity news, information security discussions and wider IT developments. During testing, the agent sometimes returned posts or information from 2025 even when asked for the latest updates. A search result being relevant to a topic did not necessarily mean it was recent.</p>
+    <p>This exposed a weakness in the original research workflow: the DuckDuckGo-based web search did not consistently enforce publication dates or validate that returned URLs and snippets supported a genuinely current claim. The local model could also struggle to interpret vague dates and select the freshest result.</p>
+    <h3>Recency rules to add to the research prompt</h3>
+    <ul>
+      <li>Prioritise items published in the last 7 days; extend to 30 days only when there are too few useful results.</li>
+      <li>Check the actual publication date on the source page, not just the search snippet or page update date.</li>
+      <li>Show the publication date and source link for every item.</li>
+      <li>Exclude 2025 and older material from a request for latest/current news unless it is clearly labelled as background context.</li>
+      <li>If a publication date cannot be verified, label the item undated and do not present it as breaking or latest news.</li>
+      <li>Never invent dates or describe an old article as new. If no recent results can be verified, say so clearly.</li>
+    </ul>
+    <div class="note"><strong>Known limitation:</strong> the Reddit Tech Radar and web-search workflow was experimental. The 2025 results problem was observed during testing and remains a documented issue to fix, not a capability claimed as solved.</div>
   </section>
   <section><h2>Development PC and local performance</h2>
     <div class="grid">
