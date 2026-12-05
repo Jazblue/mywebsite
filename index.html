@@ -333,12 +333,6 @@
     }
 
 
-        .media-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.25rem; }
-        .media-card { min-width:0; }
-        .media-card img, .media-card video { display:block; width:100%; max-width:100%; height:auto; max-height:320px; object-fit:contain; margin:0.75rem 0; border-radius:var(--radius); background:#f8fafc; }
-        .media-thumbnails { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0.5rem; margin-top:0.75rem; }
-        .media-thumbnails img { width:100%; height:135px; object-fit:contain; margin:0; padding:0.2rem; border:1px solid var(--border); }
-        .media-card p:last-child { margin-bottom:0; }
     </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -418,6 +412,14 @@
                     <p><strong>Approx. November–December 2026 · Main project</strong></p>
                     <p>A live, role-based HR application with separate employee and HR workspaces. Employees can sign in, submit holiday requests and view their own records; HR users can manage employees and review requests.</p>
                     <p><strong>AWS architecture:</strong> React, Amplify, Cognito, API Gateway, Python Lambda and DynamoDB. An AI assistant uses Amazon Nova Lite and Bedrock AgentCore Gateway to retrieve an authenticated employee’s holiday balance.</p>
+                    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.6rem;margin:1rem 0;">
+                        <img src="images/loginscreen.PNG" alt="SmartHR login screen" style="width:100%;height:145px;object-fit:contain;border-radius:var(--radius);" loading="lazy">
+                        <img src="images/employeesscreen.PNG" alt="SmartHR employee workspace" style="width:100%;height:145px;object-fit:contain;border-radius:var(--radius);" loading="lazy">
+                        <img src="images/backendemployees.PNG" alt="SmartHR employee records" style="width:100%;height:145px;object-fit:contain;border-radius:var(--radius);" loading="lazy">
+                        <img src="images/employeeholidayrequest.PNG" alt="SmartHR holiday request form" style="width:100%;height:145px;object-fit:contain;border-radius:var(--radius);" loading="lazy">
+                        <img src="images/backandadminpendingholidayrequest.PNG" alt="SmartHR HR pending holiday requests" style="width:100%;height:145px;object-fit:contain;border-radius:var(--radius);" loading="lazy">
+                        <img src="images/backendcheckingholidayrequests.PNG" alt="SmartHR holiday request management" style="width:100%;height:145px;object-fit:contain;border-radius:var(--radius);" loading="lazy">
+                    </div>
                     <div class="tags"><span class="tag">AWS</span><span class="tag">Python</span><span class="tag">React</span><span class="tag">DynamoDB</span><span class="tag">AgentCore</span></div>
                     <p><a href="https://main.dinb3dclppt82.amplifyapp.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open Live SmartHR Demo</a></p>
                     <p><small>Active development. Broader AI question coverage and further authorisation testing remain in progress.</small></p>
@@ -426,6 +428,7 @@
                     <h3>Jase Vision AI — Computer Vision Assistant</h3>
                     <p><strong>Approx. September 2026</strong></p>
                     <p>A browser-based vision assistant using MiniCPM-V locally through Ollama. Users can grant webcam access or upload an image and receive a scene description. Python and Flask handle requests, with Cloudflare Access protecting the invite-only demo.</p>
+                    <img src="images/vision.jpg" alt="Jase Vision AI computer vision assistant" style="display:block;width:100%;max-width:100%;height:auto;max-height:300px;object-fit:contain;margin:1rem 0;border-radius:var(--radius);" loading="lazy">
                     <div class="tags"><span class="tag">Computer Vision</span><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Ollama</span></div>
                     <p><a href="https://github.com/Jazblue/jase-vision-ai" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Source Code &amp; README</a></p>
                     <p><a href="https://jazblue.github.io/jase-vision-ai/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Project Website</a></p>
@@ -434,6 +437,7 @@
                     <h3>LocalAgent — Python, MCP &amp; Local AI</h3>
                     <p><strong>December 2026 · Work in progress</strong></p>
                     <p>A hands-on experiment building a Python-based AI agent around a locally hosted language model. Exploring MCP tool calling and connections to services such as Telegram, email and GitHub, while testing the practical limits of smaller local models.</p>
+                    <img src="images/local-llm-lab.svg" alt="Local AI lab running a language model on a desktop" style="display:block;width:100%;max-width:100%;height:auto;max-height:300px;object-fit:contain;margin:1rem 0;border-radius:var(--radius);" loading="lazy">
                     <div class="tags"><span class="tag">Python</span><span class="tag">MCP</span><span class="tag">Local LLMs</span><span class="tag">Tool Calling</span></div>
                     <p><a href="LocalAgent.html" class="btn btn-primary">Project Details &amp; Hardware Notes</a></p>
                     <p><small>Work in progress; repository publication and further testing are planned.</small></p>
@@ -457,6 +461,7 @@
                     <h3>Production Serverless RAG AI Assistant</h3>
                     <p><strong>2026 · Approximate</strong></p>
                     <p>A retrieval-augmented assistant connected to a practical business workflow, including booking-state integration with Google Calendar.</p>
+                    <img src="images/rag.png" alt="Production serverless RAG AI assistant architecture" style="display:block;width:100%;max-width:100%;height:auto;max-height:300px;object-fit:contain;margin:1rem 0;border-radius:var(--radius);" loading="lazy">
                     <div class="tags"><span class="tag">RAG</span><span class="tag">AWS</span><span class="tag">AI Agents</span></div>
                     <p><a href="ragagentsarchitect.html" class="btn btn-primary">Project Details</a></p>
                 </div>
@@ -464,6 +469,7 @@
                     <h3>JobMatch ML — Explainable Job Matching</h3>
                     <p><strong>2026 · Approximate</strong></p>
                     <p>A Python machine-learning application combining TF-IDF text features, Logistic Regression and skills overlap to explain how closely a job advert matches a candidate profile.</p>
+                    <img src="images/jobmatch-overview.svg" alt="JobMatch ML explainable job matching overview" style="display:block;width:100%;max-width:100%;height:auto;max-height:300px;object-fit:contain;margin:1rem 0;border-radius:var(--radius);" loading="lazy">
                     <div class="tags"><span class="tag">Python</span><span class="tag">Machine Learning</span><span class="tag">Scikit-learn</span></div>
                     <p><a href="https://github.com/Jazblue/job-match-ml" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub Project</a></p>
                 </div>
@@ -471,6 +477,7 @@
                     <h3>Bedrock Document Intelligence</h3>
                     <p><strong>2026 · Approximate</strong></p>
                     <p>An AWS generative-AI project exploring document understanding and extracting useful information with Amazon Bedrock.</p>
+                    <video controls preload="metadata" playsinline style="display:block;width:100%;max-width:100%;height:auto;margin:1rem 0;border-radius:var(--radius);"><source src="videos/AWS_Bedrock_Document_Intelligence_Platfo.mp4" type="video/mp4">Your browser does not support the video element.</video>
                     <div class="tags"><span class="tag">Amazon Bedrock</span><span class="tag">AWS</span><span class="tag">Python</span></div>
                     <p><a href="https://github.com/Jazblue/bedrock-document-intelligence" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub Project</a></p>
                 </div>
@@ -478,6 +485,7 @@
                     <h3>Reddit Tech Radar</h3>
                     <p><strong>December 2026 · Approximate</strong></p>
                     <p>An automated research workflow that discovers technical discussions on Reddit and checks findings against official documentation and project repositories.</p>
+                    <video controls preload="metadata" playsinline style="display:block;width:100%;max-width:100%;height:auto;margin:1rem 0;border-radius:var(--radius);"><source src="videos/Reddit_Radar_Built_with_AI_Automation.mp4" type="video/mp4">Your browser does not support the video element.</video>
                     <div class="tags"><span class="tag">Python</span><span class="tag">AI Agents</span><span class="tag">Research Automation</span></div>
                     <p><a href="https://jazblue.github.io/tech-reddit-radar/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Live Site</a></p>
                     <p><a href="https://github.com/Jazblue/tech-reddit-radar" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub</a></p>
@@ -486,90 +494,14 @@
                     <h3>AWS Networking Lab</h3>
                     <p><strong>2026 · Approximate</strong></p>
                     <p>A practical networking lab focused on understanding how AWS networking components work together, beyond memorising individual services.</p>
+                    <img src="images/aws-networking-lab.svg" alt="AWS networking lab VPC architecture diagram" style="display:block;width:100%;max-width:100%;height:auto;max-height:300px;object-fit:contain;margin:1rem 0;border-radius:var(--radius);" loading="lazy">
                     <div class="tags"><span class="tag">AWS</span><span class="tag">VPC</span><span class="tag">Networking</span></div>
                     <p><a href="privatecloud.html" class="btn btn-primary">Project Details</a></p>
                 </div>
             </div>
         </section>
         
-        <section id="project-media" style="margin-top:3rem;">
-            <h2 class="section-title">Project Screenshots &amp; Demonstrations</h2>
-            <p style="color:var(--text-light);margin:-1rem 0 2rem;">Screenshots, architecture visuals and video demonstrations from my projects. The original media files are kept in the repository and displayed here again.</p>
-            <div class="media-grid">
-                <article class="card media-card">
-                    <h3>SmartHR — Application Screenshots</h3>
-                    <p>A look at the employee workspace, HR tools and holiday-request workflow.</p>
-                    <div class="media-thumbnails">
-                        <img src="images/loginscreen.PNG" alt="SmartHR login screen" loading="lazy">
-                        <img src="images/employeesscreen.PNG" alt="SmartHR employee workspace" loading="lazy">
-                        <img src="images/backendemployees.PNG" alt="SmartHR employee records view" loading="lazy">
-                        <img src="images/employeeholidayrequest.PNG" alt="SmartHR employee holiday request" loading="lazy">
-                        <img src="images/backandadminpendingholidayrequest.PNG" alt="SmartHR HR pending holiday requests" loading="lazy">
-                        <img src="images/backendcheckingholidayrequests.PNG" alt="SmartHR holiday request management" loading="lazy">
-                    </div>
-                </article>
-                <article class="card media-card">
-                    <h3>Jase Vision AI</h3>
-                    <p>Browser-based computer vision assistant using a locally hosted vision model.</p>
-                    <img src="images/vision.jpg" alt="Jase Vision AI webcam computer vision project" loading="lazy">
-                </article>
-                <article class="card media-card">
-                    <h3>Local AI Lab</h3>
-                    <p>Experiments with local language models and keeping AI processing on the desktop.</p>
-                    <img src="images/local-llm-lab.svg" alt="Illustration of a local AI model running on a desktop computer, with data staying on the device" loading="lazy">
-                </article>
-                <article class="card media-card">
-                    <h3>Production Serverless RAG AI Assistant</h3>
-                    <p>Architecture visual showing the retrieval-augmented generation workflow on AWS.</p>
-                    <img src="images/rag.png" alt="Serverless retrieval augmented generation architecture using S3, Lambda, API Gateway, a knowledge base and Amazon Bedrock" loading="lazy">
-                </article>
-                <article class="card media-card">
-                    <h3>Reddit Tech Radar — Video Demo</h3>
-                    <p>Automated technology research, verification and publishing workflow.</p>
-                    <video controls preload="metadata" playsinline><source src="videos/Reddit_Radar_Built_with_AI_Automation.mp4" type="video/mp4">Your browser does not support the video element.</video>
-                </article>
-                <article class="card media-card">
-                    <h3>Bedrock Document Intelligence — Video Demo</h3>
-                    <p>Demonstration of document analysis using Amazon Bedrock and AWS services.</p>
-                    <video controls preload="metadata" playsinline><source src="videos/AWS_Bedrock_Document_Intelligence_Platfo.mp4" type="video/mp4">Your browser does not support the video element.</video>
-                </article>
-                <article class="card media-card">
-                    <h3>JobMatch ML</h3>
-                    <p>Visual overview of the explainable job-matching score and skills comparison.</p>
-                    <img src="images/jobmatch-overview.svg" alt="JobMatch ML visual overview showing a job suitability score, matched skills, a skill gap and the scoring breakdown" loading="lazy">
-                </article>
-                <article class="card media-card">
-                    <h3>AWS Networking Lab</h3>
-                    <p>VPC layout showing public and private subnets and core AWS networking components.</p>
-                    <img src="images/aws-networking-lab.svg" alt="AWS networking lab diagram showing a VPC, public and private subnets, load balancer, EC2, Internet Gateway and NAT Gateway" loading="lazy">
-                </article>
-                <article class="card media-card">
-                    <h3>RimWorld AI</h3>
-                    <p>Illustration from the RimWorld AI colony-advisor experiment.</p>
-                    <img src="images/rimworld-colony.svg" alt="Illustrated RimWorld sci-fi colony with buildings, crops and colonists" loading="lazy">
-                </article>
-                <article class="card media-card">
-                    <h3>Architect Floorplan</h3>
-                    <p>Interactive floor-plan experiment with rooms, furniture and layout details.</p>
-                    <img src="images/architect-floorplan.svg" alt="Top-down architectural floor plan with labelled living room, kitchen, bedrooms, bathroom, doors, windows and furniture" loading="lazy">
-                </article>
-                <article class="card media-card">
-                    <h3>Granite Voice Assistant</h3>
-                    <p>Visual from the local AI voice-assistant experiment.</p>
-                    <img src="images/granite.jfif" alt="Granite local AI voice assistant robot wearing a headset and microphone" loading="lazy">
-                </article>
-                <article class="card media-card">
-                    <h3>AI Command Centre</h3>
-                    <p>Dashboard visual from the AI Command Centre project.</p>
-                    <img src="images/coder.jfif" alt="AI Command Centre dashboard showing project management interface with task lists and progress tracking" loading="lazy">
-                </article>
-                <article class="card media-card">
-                    <h3>Jason AI Phone Agent</h3>
-                    <p>Visual from the AI phone-agent experiment.</p>
-                    <img src="images/aitakesthecall.png" alt="AI phone agent taking a call" loading="lazy">
-                </article>
-            </div>
-        </section>
+        
 
         <section id="additional-projects" style="margin-top:3rem;">
             <h2 class="section-title">Additional Projects, Experiments &amp; AWS Labs</h2>
