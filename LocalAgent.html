@@ -27,6 +27,13 @@
     <p>A personal AI engineering project exploring how a locally hosted language model can use tools through a custom Model Context Protocol (MCP) server. The project combines Python, FastMCP, LM Studio, Qwen and a Telegram interface.</p>
     <div class="tags"><span class="tag">Python</span><span class="tag">Qwen 3.5 4B</span><span class="tag">FastMCP</span><span class="tag">Custom MCP server</span><span class="tag">MCP</span><span class="tag">Local inference</span><span class="tag">Telegram experiments</span></div>
   </header>
+  <section><h2>How I’d Present This to Employers</h2>
+    <p>I built LocalAgent to explore how a locally hosted AI model can do more than generate chat responses. Using Python, LM Studio and Qwen 3.5 4B, I connected an assistant workflow to a custom MCP server that I designed and built with FastMCP. The server exposes eleven Python tools that the assistant can call when a task needs an action or information.</p>
+    <p>The project gave me practical experience defining tools, handling inputs and returned results, connecting an MCP client to a server, and integrating separate components including a local model API and a Telegram interface. The tools cover calculations, fictional employee and holiday-balance data, PC information, project files, web research and browser interaction.</p>
+    <p><strong>The part I’m most proud of is building the MCP server myself</strong> rather than relying entirely on a ready-made integration. It helped me understand how an AI application can connect to functions and data through a structured tool interface. I also worked through real integration and performance issues, documented the limitations I observed, and learned why validation, error handling and repeatable testing matter.</p>
+    <p class="small">This is an experimental portfolio project, not a production service. The published source code and documentation are available for technical review; local model performance and some research/browser behaviours remain limitations to improve.</p>
+  </section>
+
   <section><h2>What the project does</h2>
     <p>LocalAgent connects a locally hosted Qwen model to a Python MCP server. The agent can choose from defined tools, pass requests to the server and use the returned results. This is more than a basic chat interface: it is an experiment in giving a language model controlled access to useful functions.</p>
     <div class="grid">
