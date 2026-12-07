@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="LocalAgent: a hands-on experiment building a local AI agent with Qwen, Python, Bionic and MCP tool integrations.">
+  <meta name="description" content="LocalAgent: a hands-on AI engineering project building a custom Python MCP server and connecting local AI models to tools.">
   <title>LocalAgent — Local AI Agent Project</title>
   <style>
     :root{--ink:#172033;--muted:#5d687b;--blue:#2563eb;--pale:#eff6ff;--line:#dbe3ee;--paper:#fff;--bg:#f6f8fc}
@@ -13,7 +13,7 @@
     p{color:var(--muted);margin:0 0 14px}.status{display:inline-block;background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;border-radius:99px;padding:4px 12px;font-size:.85rem;font-weight:700;margin:4px 0 12px}
     .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tag{background:var(--pale);color:#1d4ed8;border-radius:7px;padding:5px 10px;font-size:.85rem;font-weight:600}
     section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px;margin-top:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.tile{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:16px}.tile p{margin:0;font-size:.94rem}
-    ul{margin:8px 0 0;padding-left:22px;color:var(--muted)}li{margin:7px 0}.flow{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:16px;color:#1e40af;font-weight:650;text-align:center;overflow-wrap:anywhere}
+    ul{margin:8px 0 0;padding-left:22px;color:var(--muted)}li{margin:7px 0}.flow{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:16px;color:#1e40af;font-weight:650;text-align:center;overflow-wrap:anywhere}.flow-step{display:block;background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin:5px auto;max-width:620px}.flow-arrow{display:block;color:#64748b;font-size:1.15rem;line-height:1.4}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.action{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:650;padding:9px 14px;border-radius:8px}.action.secondary{background:#fff;color:var(--blue);border:1px solid var(--line)}.tool-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}.tool-list div{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:10px 12px;color:var(--muted)}.tool-list strong{color:var(--ink)}
     .note{background:#fffbeb;border-left:4px solid #f59e0b;padding:14px 16px;border-radius:8px;color:#854d0e}.small{font-size:.9rem}.footer{margin-top:26px;text-align:center;color:var(--muted);font-size:.9rem}
     @media(max-width:600px){header,section{padding:21px}.wrap{padding:18px 14px 44px}}
   </style>
@@ -23,22 +23,34 @@
   <header>
     <div class="eyebrow">Personal AI engineering experiment · December 2026</div>
     <h1>LocalAgent</h1>
-    <div class="status">Work in progress · experimental</div>
-    <p>Building and testing a personal AI agent that runs a small language model locally and can call external tools through the Model Context Protocol (MCP). The aim is to understand the complete agent workflow: model hosting, orchestration, tool definitions, server communication and a chat interface.</p>
-    <div class="tags"><span class="tag">Python</span><span class="tag">Qwen 3.5 4B</span><span class="tag">Bionic</span><span class="tag">MCP</span><span class="tag">Local inference</span><span class="tag">Telegram experiments</span></div>
+    <div class="status">Experimental portfolio project</div>
+    <p>A personal AI engineering project exploring how a locally hosted language model can use tools through a custom Model Context Protocol (MCP) server. The project combines Python, FastMCP, LM Studio, Qwen and a Telegram interface.</p>
+    <div class="tags"><span class="tag">Python</span><span class="tag">Qwen 3.5 4B</span><span class="tag">FastMCP</span><span class="tag">Custom MCP server</span><span class="tag">MCP</span><span class="tag">Local inference</span><span class="tag">Telegram experiments</span></div>
   </header>
   <section><h2>What the project does</h2>
     <p>LocalAgent connects a locally hosted Qwen model to a Python MCP server. The agent can choose from defined tools, pass requests to the server and use the returned results. This is more than a basic chat interface: it is an experiment in giving a language model controlled access to useful functions.</p>
     <div class="grid">
       <div class="tile"><h3>Local language model</h3><p>Qwen 3.5 4B in GGUF format, running locally through the desktop model environment.</p></div>
-      <div class="tile"><h3>Agent orchestration</h3><p>Bionic is used in the agent workflow to coordinate model responses and tool use.</p></div>
+      <div class="tile"><h3>Agent orchestration</h3><p>A Python assistant workflow connects the chat interface, local model API and MCP tools. Bionic was part of the development setup.</p></div>
       <div class="tile"><h3>Python MCP server</h3><p>Hosts the custom tools and exposes them to the agent through MCP.</p></div>
-      <div class="tile"><h3>Chat interface experiments</h3><p>Telegram has been tested as a way to send requests to the agent; reliability and response times are still being worked on.</p></div>
+      <div class="tile"><h3>Telegram interface</h3><p>A Telegram bot provides a conversational way to send requests to the assistant and receive responses.</p></div>
     </div>
   </section>
   <section><h2>Architecture</h2>
-    <div class="flow">User request (desktop / Telegram experiment)<br>↓<br>Bionic agent orchestration<br>↓<br>Qwen 3.5 4B local model<br>↓ tool call<br>Python MCP server<br>↓<br>Custom tools and returned results</div>
-    <p class="small" style="margin-top:12px">Conceptual view of the current setup. Exact request routing and the Telegram path are still being refined.</p>
+    <div class="flow">
+      <span class="flow-step">User sends a request in Telegram</span><span class="flow-arrow">↓</span>
+      <span class="flow-step">Python Telegram bot / assistant workflow</span><span class="flow-arrow">↙ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↘</span>
+      <span class="flow-step">LM Studio API · Qwen 3.5 4B</span><span class="flow-arrow">↔</span>
+      <span class="flow-step">Custom FastMCP server · server.py</span><span class="flow-arrow">↓</span>
+      <span class="flow-step">11 custom Python tools</span><span class="flow-arrow">↓</span>
+      <span class="flow-step">Tool results return to the assistant workflow and inform the reply</span>
+    </div>
+    <p class="small" style="margin-top:12px">Simplified architecture of the development project. Bionic was used during development as part of the agent workflow; it has since been removed from the author's PC. The custom MCP server and source code are documented in the public repository.</p>
+  </section>
+  <section><h2>Biggest learning curve: building a custom MCP server</h2>
+    <p><strong>The biggest learning curve in this project was designing and building my own Model Context Protocol (MCP) server using Python and FastMCP.</strong> Rather than relying only on pre-built integrations, I created a server that exposed tools I had written myself so an AI assistant could discover and call them.</p>
+    <p>This involved learning how to define Python functions as MCP tools, understand client/server communication, pass tool inputs, execute functions, return results to the assistant and troubleshoot the connections between the model, Python workflow and Telegram.</p>
+    <p>It was the point where the project moved beyond a simple chatbot and became a practical experiment in agent tool use.</p>
   </section>
   <section><h2>Eleven MCP tools in the Python server</h2>
     <p>The server.py build exposed eleven tools to the agent. This list reflects the tool names recorded during development:</p>
@@ -78,16 +90,25 @@
       <div class="tile"><h3>Graphics</h3><p>Integrated Radeon Vega graphics; no dedicated GPU is recorded for this build. Integrated graphics shares system memory.</p></div>
       <div class="tile"><h3>Operating system</h3><p>Windows 10 Home.</p></div>
     </div>
-    <p style="margin-top:16px">Observed during early testing: initial model loading took around 15 minutes on a run, and prompts commonly took around 3–4 minutes. Telegram requests also hit a timeout while the local model was processing. These are observations from this particular PC and model configuration, not benchmark guarantees.</p>
+    <p style="margin-top:16px">During development on this PC, loading Qwen 3.5 4B took approximately <strong>20 minutes</strong>, and some prompts took around <strong>3–7 minutes</strong>. These are real observations from this machine and configuration, not guaranteed timings for other computers.</p>
     <div class="note"><strong>Why include the performance notes?</strong> Local inference depends heavily on model size, quantisation, memory, storage and available GPU acceleration. A small model can run on modest hardware, but response times may be noticeably slower than a hosted AI service.</div>
   </section>
-  <section><h2>What I am learning</h2>
-    <ul><li>How an agent decides when to call a tool rather than answer directly.</li><li>How MCP connects an AI agent to custom Python functions.</li><li>How to structure and debug a Python server that exposes tools.</li><li>How local model size and hardware affect inference latency.</li><li>How to troubleshoot timeouts and unreliable tool execution across a chat interface.</li></ul>
+  <section><h2>Skills and practical experience demonstrated</h2>
+    <div class="tool-list">
+      <div><strong>Python development</strong><br>Building functions, application logic and integrations.</div>
+      <div><strong>Custom MCP development</strong><br>Creating a FastMCP server and exposing eleven tools.</div>
+      <div><strong>AI tool calling</strong><br>Connecting an assistant workflow to functions and returned results.</div>
+      <div><strong>Local LLM integration</strong><br>Running Qwen through the LM Studio API.</div>
+      <div><strong>API and application integration</strong><br>Connecting Telegram, Python and local services.</div>
+      <div><strong>Automation and research</strong><br>Using Playwright, web search and data extraction.</div>
+      <div><strong>Troubleshooting</strong><br>Investigating latency, timeouts and component communication.</div>
+      <div><strong>Technical documentation</strong><br>Recording architecture, limitations and learning outcomes.</div>
+    </div>
   </section>
-  <section><h2>Current status and next steps</h2>
-    <p>This remains an active learning project. The local model and Python/MCP tool workflow have been exercised, while Telegram and broader service integrations still need reliability work.</p>
-    <ul><li>Publish a cleaned GitHub repository after checking for tokens, credentials and personal data.</li><li>Add a README with installation, configuration and run instructions.</li><li>Capture screenshots of successful tool calls and the agent interface.</li><li>Document the final, verified model runner and MCP configuration.</li><li>Improve latency and timeout handling where the hardware allows.</li></ul>
-    <p class="small">No source-code or live-demo link is shown yet because the repository has not been published and the setup is still being documented.</p>
+  <section><h2>Project status and source code</h2>
+    <p>LocalAgent is published as an experimental learning and portfolio project. The public repository contains the Python Telegram bot, custom MCP server, demonstration data and documentation. Bionic was used during development but has since been removed from the author's PC; the project write-up records the learning and architecture rather than claiming a currently running live demo.</p>
+    <p>The source code and README are available for technical review. Screenshots are not included, but the architecture, custom MCP tool catalogue, development hardware and observed performance are documented.</p>
+    <div class="actions"><a class="action" href="https://github.com/Jazblue/LocalAgent" target="_blank" rel="noopener noreferrer">View GitHub repository</a><a class="action secondary" href="https://github.com/Jazblue/LocalAgent#readme" target="_blank" rel="noopener noreferrer">Read project documentation</a></div>
   </section>
   <div class="footer">LocalAgent · A practical exploration of local LLMs, Python agents and MCP.</div>
 </main></body></html>
