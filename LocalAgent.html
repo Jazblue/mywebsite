@@ -13,9 +13,9 @@
     p{color:var(--muted);margin:0 0 14px}.status{display:inline-block;background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;border-radius:99px;padding:4px 12px;font-size:.85rem;font-weight:700;margin:4px 0 12px}
     .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tag{background:var(--pale);color:#1d4ed8;border-radius:7px;padding:5px 10px;font-size:.85rem;font-weight:600}
     section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px;margin-top:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.tile{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:16px}.tile p{margin:0;font-size:.94rem}
-    ul{margin:8px 0 0;padding-left:22px;color:var(--muted)}li{margin:7px 0}.flow{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:16px;color:#1e40af;font-weight:650;text-align:center;overflow-wrap:anywhere}.flow-step{display:block;background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin:5px auto;max-width:620px}.flow-arrow{display:block;color:#64748b;font-size:1.15rem;line-height:1.4}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.action{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:650;padding:9px 14px;border-radius:8px}.action.secondary{background:#fff;color:var(--blue);border:1px solid var(--line)}.tool-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}.tool-list div{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:10px 12px;color:var(--muted)}.tool-list strong{color:var(--ink)}
+    ul{margin:8px 0 0;padding-left:22px;color:var(--muted)}li{margin:7px 0}.flow{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:16px;color:#1e40af;font-weight:650;text-align:center;overflow-wrap:anywhere}.flow-branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:700px;margin:4px auto}.flow-branches>div{min-width:0}.flow-step{display:block;background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin:5px auto;max-width:620px}.flow-arrow{display:block;color:#64748b;font-size:1.15rem;line-height:1.4}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.action{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:650;padding:9px 14px;border-radius:8px}.action.secondary{background:#fff;color:var(--blue);border:1px solid var(--line)}.tool-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}.tool-list div{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:10px 12px;color:var(--muted)}.tool-list strong{color:var(--ink)}
     .note{background:#fffbeb;border-left:4px solid #f59e0b;padding:14px 16px;border-radius:8px;color:#854d0e}.small{font-size:.9rem}.footer{margin-top:26px;text-align:center;color:var(--muted);font-size:.9rem}
-    @media(max-width:600px){header,section{padding:21px}.wrap{padding:18px 14px 44px}}
+    @media(max-width:600px){.flow-branches{grid-template-columns:1fr}header,section{padding:21px}.wrap{padding:18px 14px 44px}}
   </style>
 </head>
 <body><main class="wrap">
@@ -39,11 +39,13 @@
   <section><h2>Architecture</h2>
     <div class="flow">
       <span class="flow-step">User sends a request in Telegram</span><span class="flow-arrow">↓</span>
-      <span class="flow-step">Python Telegram bot / assistant workflow</span><span class="flow-arrow">↙ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↘</span>
-      <span class="flow-step">LM Studio API · Qwen 3.5 4B</span><span class="flow-arrow">↔</span>
-      <span class="flow-step">Custom FastMCP server · server.py</span><span class="flow-arrow">↓</span>
-      <span class="flow-step">11 custom Python tools</span><span class="flow-arrow">↓</span>
-      <span class="flow-step">Tool results return to the assistant workflow and inform the reply</span>
+      <span class="flow-step">Python Telegram bot / assistant orchestration</span>
+      <div class="flow-branches">
+        <div><span class="flow-arrow">↙</span><span class="flow-step">LM Studio local API<br>Qwen 3.5 4B</span></div>
+        <div><span class="flow-arrow">↘</span><span class="flow-step">MCP client connection<br>Custom FastMCP server</span><span class="flow-arrow">↓</span><span class="flow-step">11 custom Python tools</span></div>
+      </div>
+      <span class="flow-arrow">↓</span><span class="flow-step">Model response and tool results are brought together by the assistant workflow</span><span class="flow-arrow">↓</span>
+      <span class="flow-step">Reply returned to the user in Telegram</span>
     </div>
     <p class="small" style="margin-top:12px">Simplified architecture of the development project. Bionic was used during development as part of the agent workflow; it has since been removed from the author's PC. The custom MCP server and source code are documented in the public repository.</p>
   </section>
