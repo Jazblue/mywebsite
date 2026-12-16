@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="LocalAgent: a practical local AI agent project using Python, Ollama, Granite and a custom FastMCP server.">
-<title>LocalAgent — Local AI Agent Project</title>
+<title>LocalAgent – Local AI Agent Project</title>
 <style>
 :root{--ink:#172033;--muted:#5d687b;--blue:#2563eb;--pale:#eff6ff;--line:#dbe3ee;--paper:#fff;--bg:#f6f8fc}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Segoe UI',Arial,sans-serif}
@@ -16,10 +16,9 @@ p{color:var(--muted);margin:0 0 14px}.status{display:inline-block;background:#ec
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tag{background:var(--pale);color:#1d4ed8;border-radius:7px;padding:5px 10px;font-size:.85rem;font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.tile{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:16px}.tile p{font-size:.94rem;margin:0}
 .flow{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;color:#1e40af;font-weight:650}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}.shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#f1f5f9}.shot div{padding:14px}.shot p{font-size:.9rem;margin:0}
+.gallery{display:flex;flex-direction:column;gap:26px}.shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.shot a{display:block;cursor:zoom-in}.shot img{display:block;width:100%;height:auto;max-width:100%;aspect-ratio:auto;object-fit:contain;background:#f1f5f9}.shot div{padding:14px}.shot p{font-size:.9rem;margin:0}
 ul{margin:8px 0 0;padding-left:22px;color:var(--muted)}li{margin:7px 0}.note{background:#fffbeb;border-left:4px solid #f59e0b;padding:14px 16px;border-radius:8px;color:#854d0e}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.action{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:650;padding:9px 14px;border-radius:8px}.action.secondary{background:#fff;color:var(--blue);border:1px solid var(--line)}
-.small{font-size:.9rem}.footer{margin-top:26px;text-align:center;color:var(--muted);font-size:.9rem}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.action{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:650;padding:9px 14px;border-radius:8px}.action.secondary{background:#fff;color:var(--blue);border:1px solid var(--line)}.small{font-size:.9rem}.footer{margin-top:26px;text-align:center;color:var(--muted);font-size:.9rem}
 @media(max-width:600px){header,section{padding:21px}.wrap{padding:18px 14px 44px}}
 </style>
 </head>
@@ -32,7 +31,6 @@ ul{margin:8px 0 0;padding-left:22px;color:var(--muted)}li{margin:7px 0}.note{bac
 <p>A personal AI agent that runs a language model locally and uses a custom Python Model Context Protocol (MCP) server to access tools. Built to explore model hosting, agent orchestration, tool execution, system monitoring and troubleshooting on modest PC hardware.</p>
 <div class="tags"><span class="tag">Python</span><span class="tag">Ollama</span><span class="tag">Granite 4.1 3B</span><span class="tag">FastMCP</span><span class="tag">MCP</span><span class="tag">Flask dashboard</span><span class="tag">Local inference</span></div>
 </header>
-
 <section>
 <h2>What the project does</h2>
 <p>LocalAgent connects a locally hosted model to a Python MCP server. The agent interprets a request, selects suitable tools, sends structured arguments to the server and uses the returned results to produce an answer. This goes beyond a basic chatbot: the model can retrieve information and carry out controlled actions through functions I built.</p>
@@ -43,7 +41,6 @@ ul{margin:8px 0 0;padding-left:22px;color:var(--muted)}li{margin:7px 0}.note{bac
 <div class="tile"><h3>PC monitoring dashboard</h3><p>A small Flask dashboard displays live system information including CPU, memory and disk usage.</p></div>
 </div>
 </section>
-
 <section>
 <h2>Architecture</h2>
 <div class="flow">User request</div><p style="text-align:center;margin:5px">↓</p>
@@ -53,23 +50,20 @@ ul{margin:8px 0 0;padding-left:22px;color:var(--muted)}li{margin:7px 0}.note{bac
 <div class="flow">Python tools return results to the agent</div>
 <p class="small" style="margin-top:12px">The local monitoring dashboard is a separate Flask component. Ollama is configured with a 30-minute keep-alive setting so the model can remain loaded between requests, subject to available system resources.</p>
 </section>
-
 <section>
 <h2>Demonstration screenshots</h2>
-<p>These screenshots show the local monitoring interface, the agent's tool-use workflow and the local model running through Ollama.</p>
+<p>These screenshots show the local monitoring interface, the agent's tool-use workflow and the local model running through Ollama. Each image is now displayed at the full available page width, with its original proportions preserved. Select an image to open it at full size.</p>
 <div class="gallery">
-<div class="shot"><img src="https://raw.githubusercontent.com/Jazblue/LocalAgent/main/dashboard.PNG" alt="LocalAgent PC monitoring dashboard"><div><h3>PC monitoring dashboard</h3><p>Live CPU, RAM and disk information from the Windows development PC.</p></div></div>
-<div class="shot"><img src="https://raw.githubusercontent.com/Jazblue/LocalAgent/main/qwenscreenshot.PNG" alt="LocalAgent agent tool execution demonstration"><div><h3>Agent and MCP tool execution</h3><p>An example of the agent processing a request, invoking MCP tools and combining their returned information.</p></div></div>
-<div class="shot"><img src="https://raw.githubusercontent.com/Jazblue/LocalAgent/main/qwenollama.PNG" alt="Local model running with Ollama"><div><h3>Local model running in Ollama</h3><p>Evidence of the locally hosted model environment.</p></div></div>
+<div class="shot"><a href="https://raw.githubusercontent.com/Jazblue/LocalAgent/main/dashboard.PNG" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/Jazblue/LocalAgent/main/dashboard.PNG" alt="LocalAgent PC monitoring dashboard"></a><div><h3>PC monitoring dashboard</h3><p>Live CPU, RAM and disk information from the Windows development PC.</p></div></div>
+<div class="shot"><a href="https://raw.githubusercontent.com/Jazblue/LocalAgent/main/qwenscreenshot.PNG" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/Jazblue/LocalAgent/main/qwenscreenshot.PNG" alt="LocalAgent agent tool execution demonstration"></a><div><h3>Agent and MCP tool execution</h3><p>An example of the agent processing a request, invoking MCP tools and combining their returned information.</p></div></div>
+<div class="shot"><a href="https://raw.githubusercontent.com/Jazblue/LocalAgent/main/qwenollama.PNG" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/Jazblue/LocalAgent/main/qwenollama.PNG" alt="Local model running with Ollama"></a><div><h3>Local model running in Ollama</h3><p>Evidence of the locally hosted model environment.</p></div></div>
 </div>
 </section>
-
 <section>
 <h2>Example: multi-tool request</h2>
 <p>During a test, I asked the agent to check the PC's current status, list the LocalAgent project files and identify the largest Python file. The agent selected and executed <strong>get_pc_status</strong> and <strong>list_project_files</strong>, then combined the outputs into a summary.</p>
 <div class="note">Observed limitation: this multi-step run took around four minutes on the development PC. Local inference is useful for learning and experimentation, but response times are affected by available RAM, CPU performance, model size and other running processes.</div>
 </section>
-
 <section>
 <h2>What I learned</h2>
 <ul>
@@ -82,7 +76,6 @@ ul{margin:8px 0 0;padding-left:22px;color:var(--muted)}li{margin:7px 0}.note{bac
 </ul>
 <p style="margin-top:14px">The biggest learning curve was designing and building the MCP server myself. It helped me understand how an AI application can discover functions, pass inputs, execute tools and use returned data rather than relying only on generated text.</p>
 </section>
-
 <section>
 <h2>Project status and source code</h2>
 <p>LocalAgent is an experimental learning project, not a production service. The local model and MCP tool workflow have been exercised; performance and some integrations still need further testing. Telegram was explored during development but is not presented as a currently working interface.</p>
