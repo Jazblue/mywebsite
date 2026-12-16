@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="LocalAgent: a practical local AI agent project using Python, Ollama, Granite and a custom FastMCP server.">
+<meta name="description" content="LocalAgent: a personal local AI agent built with Python, Qwen, Ollama, LM Studio and a custom FastMCP server.">
 <title>LocalAgent – Local AI Agent Project</title>
 <style>
 :root{--ink:#172033;--muted:#5d687b;--blue:#2563eb;--pale:#eff6ff;--line:#dbe3ee;--paper:#fff;--bg:#f6f8fc}
@@ -28,35 +28,52 @@ ul{margin:8px 0 0;padding-left:22px;color:var(--muted)}li{margin:7px 0}.note{bac
 <div class="eyebrow">Personal AI engineering project · December 2026</div>
 <h1>LocalAgent</h1>
 <div class="status">Working local prototype · experimental</div>
-<p>A personal AI agent that runs a language model locally and uses a custom Python Model Context Protocol (MCP) server to access tools. Built to explore model hosting, agent orchestration, tool execution, system monitoring and troubleshooting on modest PC hardware.</p>
-<div class="tags"><span class="tag">Python</span><span class="tag">Ollama</span><span class="tag">Granite 4.1 3B</span><span class="tag">FastMCP</span><span class="tag">MCP</span><span class="tag">Flask dashboard</span><span class="tag">Local inference</span></div>
+<p>A personal AI agent that runs a language model locally and uses a custom Python Model Context Protocol (MCP) server to access tools. Built to explore local model hosting, agent orchestration, tool execution, system monitoring and troubleshooting on modest PC hardware.</p>
+<div class="tags"><span class="tag">Python</span><span class="tag">Qwen 3.5 4B</span><span class="tag">Ollama (preferred runtime)</span><span class="tag">LM Studio (tested)</span><span class="tag">FastMCP</span><span class="tag">MCP</span><span class="tag">Flask dashboard</span><span class="tag">Local inference</span></div>
 </header>
 <section>
 <h2>What the project does</h2>
-<p>LocalAgent connects a locally hosted model to a Python MCP server. The agent interprets a request, selects suitable tools, sends structured arguments to the server and uses the returned results to produce an answer. This goes beyond a basic chatbot: the model can retrieve information and carry out controlled actions through functions I built.</p>
+<p>LocalAgent connects a locally hosted language model to a Python MCP server. The agent interprets a request, selects suitable tools, sends structured arguments to the server and uses the returned results to produce an answer. This goes beyond a basic chatbot: the model can retrieve information and carry out controlled actions through functions I built.</p>
 <div class="grid">
-<div class="tile"><h3>Local language model</h3><p>Granite 4.1 3B runs locally through Ollama, using Ollama's local API.</p></div>
-<div class="tile"><h3>Agent orchestration</h3><p>A Python agent manages the conversation, calls the model and coordinates MCP tool execution.</p></div>
+<div class="tile"><h3>Primary model: Qwen 3.5 4B</h3><p>Qwen was the model used in the original LocalAgent build and is the main model featured in this project.</p></div>
+<div class="tile"><h3>Local model runtimes</h3><p>I tested both LM Studio and Ollama. After comparing the experience, I preferred Ollama for running and managing local models.</p></div>
 <div class="tile"><h3>Custom MCP server</h3><p>A FastMCP server exposes Python functions for PC status, project files, calculations and other tasks.</p></div>
 <div class="tile"><h3>PC monitoring dashboard</h3><p>A small Flask dashboard displays live system information including CPU, memory and disk usage.</p></div>
 </div>
 </section>
 <section>
-<h2>Architecture</h2>
+<h2>Architecture – Qwen-powered LocalAgent</h2>
+<p>This diagram shows the original Qwen-based setup. The model, runtime and MCP tools are separate components: Qwen is the language model, Ollama or LM Studio hosts it locally, and the Python agent connects it to the MCP server.</p>
 <div class="flow">User request</div><p style="text-align:center;margin:5px">↓</p>
-<div class="flow">Python agent · granite_mcp_agent.py</div><p style="text-align:center;margin:5px">↓</p>
-<div class="flow">Ollama local API · Granite 4.1 3B</div><p style="text-align:center;margin:5px">↓ tool call</p>
+<div class="flow">Python agent · granite_mcp_agent.py / agent orchestration</div><p style="text-align:center;margin:5px">↓</p>
+<div class="flow">Qwen 3.5 4B · language model</div><p style="text-align:center;margin:5px">↓</p>
+<div class="flow">Local model runtime · Ollama preferred / LM Studio also tested</div><p style="text-align:center;margin:5px">↓ tool call</p>
 <div class="flow">Custom Python FastMCP server · server.py</div><p style="text-align:center;margin:5px">↓</p>
 <div class="flow">Python tools return results to the agent</div>
-<p class="small" style="margin-top:12px">The local monitoring dashboard is a separate Flask component. Ollama is configured with a 30-minute keep-alive setting so the model can remain loaded between requests, subject to available system resources.</p>
+<p class="small" style="margin-top:12px">The project also tested Granite 4.1 3B with Ollama as an alternative model. The current code and configuration have evolved during experimentation; the diagram communicates the original Qwen-based design and the runtime options tested.</p>
+</section>
+<section>
+<h2>Model and runtime flexibility</h2>
+<p>LocalAgent is not locked to one model. The model is the AI that interprets requests; the runtime is the software that loads and serves that model on the PC. Ollama and LM Studio are two runtimes I tested, with Ollama my preferred option from that experience.</p>
+<div class="grid">
+<div class="tile"><h3>Qwen 3.5 4B – primary model</h3><p>The original model used for the Qwen-based LocalAgent setup.</p></div>
+<div class="tile"><h3>Granite 4.1 3B – alternative tested</h3><p>Another local model I experimented with through Ollama. It is an alternative, not a requirement.</p></div>
+<div class="tile"><h3>Other compatible models</h3><p>Users can choose other models supported by their runtime, subject to the model's capabilities and the agent's integration.</p></div>
+</div>
+<p style="margin-top:14px">For MCP tool use, choose a model that supports reliable tool/function calling in the selected runtime and format. Not every language model supports this equally well. Models with vision or broader multimodal abilities can also be used where the runtime exposes those inputs and the application is built to pass images, audio or other media to the model. Multimodal support does not automatically mean a model can call tools; these are separate capabilities.</p>
+<div class="note">Model choice matters: check context size, hardware requirements, tool-calling support and any vision or multimodal features you need before swapping models.</div>
+</section>
+<section>
+<h2>Runtime testing: LM Studio and Ollama</h2>
+<p>I explored two ways to run local models: LM Studio and Ollama. Both provided a route to local inference, but I found Ollama a better fit for this project and continued experimenting with it. Ollama was configured with a 30-minute keep-alive setting so the model could remain loaded between requests, subject to available system resources.</p>
 </section>
 <section>
 <h2>Demonstration screenshots</h2>
-<p>These screenshots show the local monitoring interface, the agent's tool-use workflow and the local model running through Ollama. Each image is now displayed at the full available page width, with its original proportions preserved. Select an image to open it at full size.</p>
+<p>These screenshots show the local monitoring interface, the agent's tool-use workflow and a local model running through Ollama. Each image is displayed at the full available page width, with its original proportions preserved. Select an image to open it at full size.</p>
 <div class="gallery">
 <div class="shot"><a href="https://raw.githubusercontent.com/Jazblue/LocalAgent/main/dashboard.PNG" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/Jazblue/LocalAgent/main/dashboard.PNG" alt="LocalAgent PC monitoring dashboard"></a><div><h3>PC monitoring dashboard</h3><p>Live CPU, RAM and disk information from the Windows development PC.</p></div></div>
-<div class="shot"><a href="https://raw.githubusercontent.com/Jazblue/LocalAgent/main/qwenscreenshot.PNG" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/Jazblue/LocalAgent/main/qwenscreenshot.PNG" alt="LocalAgent agent tool execution demonstration"></a><div><h3>Agent and MCP tool execution</h3><p>An example of the agent processing a request, invoking MCP tools and combining their returned information.</p></div></div>
-<div class="shot"><a href="https://raw.githubusercontent.com/Jazblue/LocalAgent/main/qwenollama.PNG" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/Jazblue/LocalAgent/main/qwenollama.PNG" alt="Local model running with Ollama"></a><div><h3>Local model running in Ollama</h3><p>Evidence of the locally hosted model environment.</p></div></div>
+<div class="shot"><a href="https://raw.githubusercontent.com/Jazblue/LocalAgent/main/qwenscreenshot.PNG" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/Jazblue/LocalAgent/main/qwenscreenshot.PNG" alt="LocalAgent agent tool execution demonstration"></a><div><h3>Qwen agent and MCP tool execution</h3><p>An example of the agent processing a request, invoking MCP tools and combining their returned information.</p></div></div>
+<div class="shot"><a href="https://raw.githubusercontent.com/Jazblue/LocalAgent/main/qwenollama.PNG" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/Jazblue/LocalAgent/main/qwenollama.PNG" alt="Qwen local model running with Ollama"></a><div><h3>Qwen with Ollama</h3><p>Evidence of the Qwen local model environment using Ollama.</p></div></div>
 </div>
 </section>
 <section>
@@ -68,9 +85,10 @@ ul{margin:8px 0 0;padding-left:22px;color:var(--muted)}li{margin:7px 0}.note{bac
 <h2>What I learned</h2>
 <ul>
 <li>Building a custom MCP server with Python and FastMCP.</li>
-<li>Connecting an AI model to tools through the MCP client/server workflow.</li>
+<li>Connecting a language model to tools through the MCP client/server workflow.</li>
 <li>Handling structured tool arguments, execution results and multi-step requests.</li>
-<li>Running and managing a local language model with Ollama.</li>
+<li>Comparing local model runtimes, including LM Studio and Ollama.</li>
+<li>Experimenting with different models and understanding tool-calling requirements.</li>
 <li>Creating a Flask-based system monitoring dashboard.</li>
 <li>Testing tool selection, investigating inaccurate model conclusions and documenting performance limitations.</li>
 </ul>
