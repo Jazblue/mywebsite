@@ -1,124 +1,96 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="LocalAgent: a hands-on AI engineering project building a custom Python MCP server and connecting local AI models to tools.">
-  <title>LocalAgent — Local AI Agent Project</title>
-  <style>
-    :root{--ink:#172033;--muted:#5d687b;--blue:#2563eb;--pale:#eff6ff;--line:#dbe3ee;--paper:#fff;--bg:#f6f8fc}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Segoe UI',Arial,sans-serif}
-    .wrap{max-width:980px;margin:auto;padding:28px 22px 64px}.back{display:inline-block;margin:4px 0 22px;color:var(--blue);font-weight:600;text-decoration:none}
-    header{background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px;box-shadow:0 8px 24px #1720330b}
-    .eyebrow{color:var(--blue);font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15;margin:8px 0 12px}h2{font-size:1.45rem;margin:0 0 14px}h3{font-size:1.05rem;margin:0 0 8px}
-    p{color:var(--muted);margin:0 0 14px}.status{display:inline-block;background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;border-radius:99px;padding:4px 12px;font-size:.85rem;font-weight:700;margin:4px 0 12px}
-    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tag{background:var(--pale);color:#1d4ed8;border-radius:7px;padding:5px 10px;font-size:.85rem;font-weight:600}
-    section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px;margin-top:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.tile{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:16px}.tile p{margin:0;font-size:.94rem}
-    ul{margin:8px 0 0;padding-left:22px;color:var(--muted)}li{margin:7px 0}.flow{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:16px;color:#1e40af;font-weight:650;text-align:center;overflow-wrap:anywhere}.flow-branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:700px;margin:4px auto}.flow-branches>div{min-width:0}.flow-step{display:block;background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin:5px auto;max-width:620px}.flow-arrow{display:block;color:#64748b;font-size:1.15rem;line-height:1.4}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.action{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:650;padding:9px 14px;border-radius:8px}.action.secondary{background:#fff;color:var(--blue);border:1px solid var(--line)}.tool-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}.tool-list div{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:10px 12px;color:var(--muted)}.tool-list strong{color:var(--ink)}
-    .note{background:#fffbeb;border-left:4px solid #f59e0b;padding:14px 16px;border-radius:8px;color:#854d0e}.small{font-size:.9rem}.footer{margin-top:26px;text-align:center;color:var(--muted);font-size:.9rem}
-    @media(max-width:600px){.flow-branches{grid-template-columns:1fr}header,section{padding:21px}.wrap{padding:18px 14px 44px}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="LocalAgent: a practical local AI agent project using Python, Ollama, Granite and a custom FastMCP server.">
+<title>LocalAgent — Local AI Agent Project</title>
+<style>
+:root{--ink:#172033;--muted:#5d687b;--blue:#2563eb;--pale:#eff6ff;--line:#dbe3ee;--paper:#fff;--bg:#f6f8fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Segoe UI',Arial,sans-serif}
+.wrap{max-width:1000px;margin:auto;padding:28px 22px 64px}.back{display:inline-block;margin:4px 0 22px;color:var(--blue);font-weight:600;text-decoration:none}
+header,section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:28px;margin-top:20px}
+.eyebrow{color:var(--blue);font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15;margin:8px 0 12px}h2{font-size:1.45rem;margin:0 0 14px}h3{font-size:1.05rem;margin:0 0 8px}
+p{color:var(--muted);margin:0 0 14px}.status{display:inline-block;background:#ecfdf5;color:#166534;border:1px solid #bbf7d0;border-radius:99px;padding:4px 12px;font-size:.85rem;font-weight:700;margin:5px 0 12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tag{background:var(--pale);color:#1d4ed8;border-radius:7px;padding:5px 10px;font-size:.85rem;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.tile{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:16px}.tile p{font-size:.94rem;margin:0}
+.flow{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;color:#1e40af;font-weight:650}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}.shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#f1f5f9}.shot div{padding:14px}.shot p{font-size:.9rem;margin:0}
+ul{margin:8px 0 0;padding-left:22px;color:var(--muted)}li{margin:7px 0}.note{background:#fffbeb;border-left:4px solid #f59e0b;padding:14px 16px;border-radius:8px;color:#854d0e}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.action{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:650;padding:9px 14px;border-radius:8px}.action.secondary{background:#fff;color:var(--blue);border:1px solid var(--line)}
+.small{font-size:.9rem}.footer{margin-top:26px;text-align:center;color:var(--muted);font-size:.9rem}
+@media(max-width:600px){header,section{padding:21px}.wrap{padding:18px 14px 44px}}
+</style>
 </head>
 <body><main class="wrap">
-  <a class="back" href="index.html">← Back to portfolio</a>
-  <header>
-    <div class="eyebrow">Personal AI engineering experiment · December 2026</div>
-    <h1>LocalAgent</h1>
-    <div class="status">Experimental portfolio project</div>
-    <p>A personal AI engineering project exploring how a locally hosted language model can use tools through a custom Model Context Protocol (MCP) server. The project combines Python, FastMCP, LM Studio, Qwen and a Telegram interface.</p>
-    <div class="tags"><span class="tag">Python</span><span class="tag">Qwen 3.5 4B</span><span class="tag">FastMCP</span><span class="tag">Custom MCP server</span><span class="tag">MCP</span><span class="tag">Local inference</span><span class="tag">Telegram experiments</span></div>
-  </header>
-  <section>
-    <p>I built LocalAgent to explore how a locally hosted AI model can do more than generate chat responses. Using Python, LM Studio and Qwen 3.5 4B, I developed an assistant workflow connected to a custom MCP server that I designed and built using FastMCP. The server exposes eleven Python tools that the assistant can call to retrieve information and carry out tasks.</p>
-    <p>Through this project, I gained practical experience defining tools, validating inputs, handling returned results, connecting an MCP client to a server, and integrating components including a local model API and a Telegram interface.</p>
-    <p>The tools cover calculations, fictional employee and holiday-balance data, PC information, project files, web research and browser interaction.</p>
-    <p><strong>The part I’m most proud of is building the MCP server myself</strong> rather than relying entirely on a ready-made integration. It helped me understand how an AI application can connect to functions and data through a structured tool interface. I also worked through real integration and performance issues, documented the limitations I observed, and learned why validation, error handling and repeatable testing matter.</p>
-    <p class="small">This is an experimental portfolio project, not a production service. The published source code and documentation are available for technical review; local model performance and some research/browser behaviours remain limitations to improve.</p>
-  </section>
+<a class="back" href="index.html">← Back to portfolio</a>
+<header>
+<div class="eyebrow">Personal AI engineering project · December 2026</div>
+<h1>LocalAgent</h1>
+<div class="status">Working local prototype · experimental</div>
+<p>A personal AI agent that runs a language model locally and uses a custom Python Model Context Protocol (MCP) server to access tools. Built to explore model hosting, agent orchestration, tool execution, system monitoring and troubleshooting on modest PC hardware.</p>
+<div class="tags"><span class="tag">Python</span><span class="tag">Ollama</span><span class="tag">Granite 4.1 3B</span><span class="tag">FastMCP</span><span class="tag">MCP</span><span class="tag">Flask dashboard</span><span class="tag">Local inference</span></div>
+</header>
 
-  <section><h2>What the project does</h2>
-    <p>LocalAgent connects a locally hosted Qwen model to a Python MCP server. The agent can choose from defined tools, pass requests to the server and use the returned results. This is more than a basic chat interface: it is an experiment in giving a language model controlled access to useful functions.</p>
-    <div class="grid">
-      <div class="tile"><h3>Local language model</h3><p>Qwen 3.5 4B in GGUF format, running locally through the desktop model environment.</p></div>
-      <div class="tile"><h3>Agent orchestration</h3><p>A Python assistant workflow connects the chat interface, local model API and MCP tools. Bionic was part of the development setup.</p></div>
-      <div class="tile"><h3>Python MCP server</h3><p>Hosts the custom tools and exposes them to the agent through MCP.</p></div>
-      <div class="tile"><h3>Telegram interface</h3><p>A Telegram bot provides a conversational way to send requests to the assistant and receive responses.</p></div>
-    </div>
-  </section>
-  <section><h2>Architecture</h2>
-    <div class="flow">
-      <span class="flow-step">User sends a request in Telegram</span><span class="flow-arrow">↓</span>
-      <span class="flow-step">Python Telegram bot / assistant orchestration</span>
-      <div class="flow-branches">
-        <div><span class="flow-arrow">↙</span><span class="flow-step">LM Studio local API<br>Qwen 3.5 4B</span></div>
-        <div><span class="flow-arrow">↘</span><span class="flow-step">MCP client connection<br>Custom FastMCP server</span><span class="flow-arrow">↓</span><span class="flow-step">11 custom Python tools</span></div>
-      </div>
-      <span class="flow-arrow">↓</span><span class="flow-step">Model response and tool results are brought together by the assistant workflow</span><span class="flow-arrow">↓</span>
-      <span class="flow-step">Reply returned to the user in Telegram</span>
-    </div>
-    <p class="small" style="margin-top:12px">Simplified architecture of the development project. Bionic was used during development as part of the agent workflow; it has since been removed from the author's PC. The custom MCP server and source code are documented in the public repository.</p>
-  </section>
-  <section><h2>Biggest learning curve: building a custom MCP server</h2>
-    <p><strong>The biggest learning curve in this project was designing and building my own Model Context Protocol (MCP) server using Python and FastMCP.</strong> Rather than relying only on pre-built integrations, I created a server that exposed tools I had written myself so an AI assistant could discover and call them.</p>
-    <p>This involved learning how to define Python functions as MCP tools, understand client/server communication, pass tool inputs, execute functions, return results to the assistant and troubleshoot the connections between the model, Python workflow and Telegram.</p>
-    <p>It was the point where the project moved beyond a simple chatbot and became a practical experiment in agent tool use.</p>
-  </section>
-  <section><h2>Eleven MCP tools in the Python server</h2>
-    <p>The server.py build exposed eleven tools to the agent. This list reflects the tool names recorded during development:</p>
-    <ul>
-      <li><strong>calculate</strong> — performs calculations.</li>
-      <li><strong>read_employees</strong> — reads the employee records file.</li>
-      <li><strong>get_employee</strong> — retrieves an individual employee record.</li>
-      <li><strong>get_holiday_balance</strong> — retrieves an employee holiday balance.</li>
-      <li><strong>add_employee</strong> — adds an employee record.</li>
-      <li><strong>get_pc_status</strong> — returns information about the local PC.</li>
-      <li><strong>list_project_files</strong> — lists project files.</li>
-      <li><strong>web_search</strong> — searches the web (DuckDuckGo was used in the recorded build).</li>
-      <li><strong>read_webpage</strong> — retrieves and reads webpage content.</li>
-      <li><strong>open_browser</strong> — opens a browser for web interaction.</li>
-      <li><strong>reddit_tech_radar</strong> — searches Reddit for technology discussions and news topics.</li>
-    </ul>
-    <p class="small" style="margin-top:12px">These are tools exposed by the recorded server.py version; individual tools and integrations still need end-to-end retesting before being described as production-ready.</p>
-  </section>
-  <section><h2>Reddit technology research and freshness problem</h2>
-    <p>One intended use was a technology radar: searching relevant Reddit communities for cybersecurity news, information security discussions and wider IT developments. During testing, the agent sometimes returned posts or information from 2025 even when asked for the latest updates. A search result being relevant to a topic did not necessarily mean it was recent.</p>
-    <p>This exposed a weakness in the original research workflow: the DuckDuckGo-based web search did not consistently enforce publication dates or validate that returned URLs and snippets supported a genuinely current claim. The local model could also struggle to interpret vague dates and select the freshest result.</p>
-    <h3>Recency rules to add to the research prompt</h3>
-    <ul>
-      <li>Prioritise items published in the last 7 days; extend to 30 days only when there are too few useful results.</li>
-      <li>Check the actual publication date on the source page, not just the search snippet or page update date.</li>
-      <li>Show the publication date and source link for every item.</li>
-      <li>Exclude 2025 and older material from a request for latest/current news unless it is clearly labelled as background context.</li>
-      <li>If a publication date cannot be verified, label the item undated and do not present it as breaking or latest news.</li>
-      <li>Never invent dates or describe an old article as new. If no recent results can be verified, say so clearly.</li>
-    </ul>
-    <div class="note"><strong>Known limitation:</strong> the Reddit Tech Radar and web-search workflow was experimental. The 2025 results problem was observed during testing and remains a documented issue to fix, not a capability claimed as solved.</div>
-  </section>
-  <section><h2>Development PC and local performance</h2>
-    <div class="grid">
-      <div class="tile"><h3>Processor</h3><p>AMD Ryzen 5 3400G with Radeon Vega Graphics.</p></div>
-      <div class="tile"><h3>Memory</h3><p>16 GB installed RAM (2 × 8 GB); approximately 14 GB reported as usable/available in the Windows environment.</p></div>
-      <div class="tile"><h3>Graphics</h3><p>Integrated Radeon Vega graphics; no dedicated GPU is recorded for this build. Integrated graphics shares system memory.</p></div>
-      <div class="tile"><h3>Operating system</h3><p>Windows 10 Home.</p></div>
-    </div>
-    <p style="margin-top:16px">During development on this PC, loading Qwen 3.5 4B took approximately <strong>20 minutes</strong>, and some prompts took around <strong>3–7 minutes</strong>. These are real observations from this machine and configuration, not guaranteed timings for other computers.</p>
-    <div class="note"><strong>Why include the performance notes?</strong> Local inference depends heavily on model size, quantisation, memory, storage and available GPU acceleration. A small model can run on modest hardware, but response times may be noticeably slower than a hosted AI service.</div>
-  </section>
-  <section><h2>Skills and practical experience demonstrated</h2>
-    <div class="tool-list">
-      <div><strong>Python development</strong><br>Building functions, application logic and integrations.</div>
-      <div><strong>Custom MCP development</strong><br>Creating a FastMCP server and exposing eleven tools.</div>
-      <div><strong>AI tool calling</strong><br>Connecting an assistant workflow to functions and returned results.</div>
-      <div><strong>Local LLM integration</strong><br>Running Qwen through the LM Studio API.</div>
-      <div><strong>API and application integration</strong><br>Connecting Telegram, Python and local services.</div>
-      <div><strong>Automation and research</strong><br>Using Playwright, web search and data extraction.</div>
-      <div><strong>Troubleshooting</strong><br>Investigating latency, timeouts and component communication.</div>
-      <div><strong>Technical documentation</strong><br>Recording architecture, limitations and learning outcomes.</div>
-    </div>
-  </section>
-  <section><h2>Project status and source code</h2>
-    <p>LocalAgent is published as an experimental learning and portfolio project. The public repository contains the Python Telegram bot, custom MCP server, demonstration data and documentation. Bionic was used during development but has since been removed from the author's PC; the project write-up records the learning and architecture rather than claiming a currently running live demo.</p>
-    <p>The source code and README are available for technical review. Screenshots are not included, but the architecture, custom MCP tool catalogue, development hardware and observed performance are documented.</p>
-    <div class="actions"><a class="action" href="https://github.com/Jazblue/LocalAgent" target="_blank" rel="noopener noreferrer">View GitHub repository</a><a class="action secondary" href="https://github.com/Jazblue/LocalAgent#readme" target="_blank" rel="noopener noreferrer">Read project documentation</a></div>
-  </section>
-  <div class="footer">LocalAgent · A practical exploration of local LLMs, Python agents and MCP.</div>
+<section>
+<h2>What the project does</h2>
+<p>LocalAgent connects a locally hosted model to a Python MCP server. The agent interprets a request, selects suitable tools, sends structured arguments to the server and uses the returned results to produce an answer. This goes beyond a basic chatbot: the model can retrieve information and carry out controlled actions through functions I built.</p>
+<div class="grid">
+<div class="tile"><h3>Local language model</h3><p>Granite 4.1 3B runs locally through Ollama, using Ollama's local API.</p></div>
+<div class="tile"><h3>Agent orchestration</h3><p>A Python agent manages the conversation, calls the model and coordinates MCP tool execution.</p></div>
+<div class="tile"><h3>Custom MCP server</h3><p>A FastMCP server exposes Python functions for PC status, project files, calculations and other tasks.</p></div>
+<div class="tile"><h3>PC monitoring dashboard</h3><p>A small Flask dashboard displays live system information including CPU, memory and disk usage.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Architecture</h2>
+<div class="flow">User request</div><p style="text-align:center;margin:5px">↓</p>
+<div class="flow">Python agent · granite_mcp_agent.py</div><p style="text-align:center;margin:5px">↓</p>
+<div class="flow">Ollama local API · Granite 4.1 3B</div><p style="text-align:center;margin:5px">↓ tool call</p>
+<div class="flow">Custom Python FastMCP server · server.py</div><p style="text-align:center;margin:5px">↓</p>
+<div class="flow">Python tools return results to the agent</div>
+<p class="small" style="margin-top:12px">The local monitoring dashboard is a separate Flask component. Ollama is configured with a 30-minute keep-alive setting so the model can remain loaded between requests, subject to available system resources.</p>
+</section>
+
+<section>
+<h2>Demonstration screenshots</h2>
+<p>These screenshots show the local monitoring interface, the agent's tool-use workflow and the local model running through Ollama.</p>
+<div class="gallery">
+<div class="shot"><img src="https://raw.githubusercontent.com/Jazblue/LocalAgent/main/dashboard.PNG" alt="LocalAgent PC monitoring dashboard"><div><h3>PC monitoring dashboard</h3><p>Live CPU, RAM and disk information from the Windows development PC.</p></div></div>
+<div class="shot"><img src="https://raw.githubusercontent.com/Jazblue/LocalAgent/main/qwenscreenshot.PNG" alt="LocalAgent agent tool execution demonstration"><div><h3>Agent and MCP tool execution</h3><p>An example of the agent processing a request, invoking MCP tools and combining their returned information.</p></div></div>
+<div class="shot"><img src="https://raw.githubusercontent.com/Jazblue/LocalAgent/main/qwenollama.PNG" alt="Local model running with Ollama"><div><h3>Local model running in Ollama</h3><p>Evidence of the locally hosted model environment.</p></div></div>
+</div>
+</section>
+
+<section>
+<h2>Example: multi-tool request</h2>
+<p>During a test, I asked the agent to check the PC's current status, list the LocalAgent project files and identify the largest Python file. The agent selected and executed <strong>get_pc_status</strong> and <strong>list_project_files</strong>, then combined the outputs into a summary.</p>
+<div class="note">Observed limitation: this multi-step run took around four minutes on the development PC. Local inference is useful for learning and experimentation, but response times are affected by available RAM, CPU performance, model size and other running processes.</div>
+</section>
+
+<section>
+<h2>What I learned</h2>
+<ul>
+<li>Building a custom MCP server with Python and FastMCP.</li>
+<li>Connecting an AI model to tools through the MCP client/server workflow.</li>
+<li>Handling structured tool arguments, execution results and multi-step requests.</li>
+<li>Running and managing a local language model with Ollama.</li>
+<li>Creating a Flask-based system monitoring dashboard.</li>
+<li>Testing tool selection, investigating inaccurate model conclusions and documenting performance limitations.</li>
+</ul>
+<p style="margin-top:14px">The biggest learning curve was designing and building the MCP server myself. It helped me understand how an AI application can discover functions, pass inputs, execute tools and use returned data rather than relying only on generated text.</p>
+</section>
+
+<section>
+<h2>Project status and source code</h2>
+<p>LocalAgent is an experimental learning project, not a production service. The local model and MCP tool workflow have been exercised; performance and some integrations still need further testing. Telegram was explored during development but is not presented as a currently working interface.</p>
+<p>The public repository contains the source code and README documentation. The screenshots above are stored in the repository's root directory.</p>
+<div class="actions">
+<a class="action" href="https://github.com/Jazblue/LocalAgent" target="_blank" rel="noopener noreferrer">View GitHub repository</a>
+<a class="action secondary" href="https://github.com/Jazblue/LocalAgent/blob/main/README.md" target="_blank" rel="noopener noreferrer">Read project README</a>
+</div>
+</section>
+<div class="footer">LocalAgent · A practical exploration of local LLMs, Python agents and MCP.</div>
 </main></body></html>
