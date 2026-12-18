@@ -97,6 +97,38 @@ header,section{background:var(--paper);border:1px solid var(--line);border-radiu
 <p>Screenshots of the group membership, resource group and IAM role assignment will be added after review and redaction of account-specific details. A future validation step is to test the effective permissions using a controlled test-user sign-in.</p>
 </div>
 </section>
+<section id="invoice-extractor">
+<div class="eyebrow">Hands-on Azure project · 02</div>
+<h2>Azure Invoice Extractor</h2>
+<div class="status">In progress · First end-to-end PDF test successful</div>
+<p>Building a small document-processing application that uses Azure AI Document Intelligence to read supplier invoices and send the extracted information to Google Sheets. The aim is to reduce manual invoice entry while keeping the workflow simple and low-cost for a development project.</p>
+<div class="case-meta">
+<div class="meta"><small>Cloud service</small><strong>Azure AI Document Intelligence · F0</strong></div>
+<div class="meta"><small>Application</small><strong>Python 3.14</strong></div>
+<div class="meta"><small>Input tested</small><strong>PDF invoice</strong></div>
+<div class="meta"><small>Output</small><strong>Google Sheets API</strong></div>
+</div>
+<div class="case-block">
+<h3>What has been implemented</h3>
+<ol class="steps">
+<li>Created an Azure Document Intelligence resource using the F0 free tier.</li>
+<li>Configured a local Python virtual environment and installed the Azure Document Intelligence SDK.</li>
+<li>Connected the Python application to Azure using endpoint and key settings held locally, rather than publishing credentials.</li>
+<li>Used the prebuilt invoice model to extract supplier, invoice number, invoice and due dates, subtotal, VAT and total.</li>
+<li>Converted the extracted fields into structured data and tested a local CSV export.</li>
+<li>Enabled the Google Sheets API, configured desktop OAuth authentication and successfully appended the test invoice to a Google spreadsheet.</li>
+</ol>
+</div>
+<div class="case-block">
+<h3>Technologies and integration</h3>
+<div class="tags"><span class="tag">Microsoft Azure</span><span class="tag">Document Intelligence</span><span class="tag">Python</span><span class="tag">Google Sheets API</span><span class="tag">OAuth 2.0</span><span class="tag">PDF processing</span></div>
+</div>
+<div class="result"><strong>Validated result:</strong> A fictional test invoice was analysed by Azure and its extracted supplier, invoice number, dates and financial totals were successfully written to the Google Sheets invoice register. No production invoices or customer data were used in the test.</div>
+<div class="case-block">
+<h3>Next development steps</h3>
+<p>Add a simple upload interface for PDF and JPG files, improve validation and error handling, and add duplicate-invoice protection. JPG processing and the upload interface are planned work and have not yet been validated.</p>
+</div>
+</section>
 <section>
 <h2>Next practical investigations</h2>
 <p>These are planned exercises, not completed work. Each will be documented with evidence and findings after it has been carried out and checked.</p>
