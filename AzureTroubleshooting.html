@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Azure Administrator learning, AZ-104 preparation and practical cloud troubleshooting labs by Jason Harvey.">
+<meta name="description" content="A practical Azure AI Document Intelligence invoice extraction project built with Python and Google Sheets integration by Jason Harvey.">
 <link rel="canonical" href="https://jazblue.github.io/mywebsite/AzureTroubleshooting.html">
-<title>Azure &amp; Cloud Troubleshooting | Jason Harvey</title>
+<title>Azure Invoice Extractor | Jason Harvey</title>
 <style>
 :root{--ink:#172033;--muted:#5d687b;--blue:#2563eb;--pale:#eff6ff;--line:#dbe3ee;--paper:#fff;--bg:#f6f8fc;--green:#166534}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Segoe UI',Arial,sans-serif}
@@ -18,154 +18,66 @@ header,section{background:var(--paper);border:1px solid var(--line);border-radiu
 @media(max-width:600px){header,section{padding:21px}.wrap{padding:18px 14px 44px}}
 </style>
 </head>
-<body><main class="wrap">
+<body>
+<main class="wrap">
 <a class="back" href="index.html">← Back to portfolio</a>
 <header>
-<div class="eyebrow">Practical cloud learning · December 2026</div>
-<h1>Azure &amp; Cloud Troubleshooting</h1>
-<div class="status">Learning roadmap completed · AZ-104 preparation underway</div>
-<p>A developing portfolio of Azure Administrator learning and practical cloud support investigations. The structured learning roadmap is complete, covering the main AZ-104 knowledge areas through guided study and scenario-based questions. The next stage is diagnostic exam practice and building further hands-on evidence in Azure.</p>
-<div class="tags"><span class="tag">Microsoft Azure</span><span class="tag">Microsoft Entra ID</span><span class="tag">Cloud Security</span><span class="tag">Azure RBAC</span><span class="tag">Networking</span><span class="tag">Azure Monitor</span></div>
-</header>
-<section>
-<h2>What this portfolio demonstrates</h2>
-<p>Good technical support is more than knowing commands. It means understanding the impact, investigating methodically, making controlled changes and confirming what the available evidence proves. Each case study records the configuration, reasoning, checks and any limitations honestly.</p>
-<div class="grid">
-<div class="tile"><h3>Identity &amp; access</h3><p>Microsoft Entra ID users and groups, authentication and Azure role-based access control.</p></div>
-<div class="tile"><h3>Cloud networking</h3><p>IP configuration, DNS, network security groups, routing and connectivity checks.</p></div>
-<div class="tile"><h3>Security investigations</h3><p>Sign-in activity, access problems, security settings and interpreting diagnostic evidence.</p></div>
-<div class="tile"><h3>Monitoring &amp; support</h3><p>Azure Monitor, logs, Windows troubleshooting and clear incident documentation.</p></div>
-</div>
-</section>
-<section>
-<h2>Azure Administrator learning roadmap</h2>
-<p>Completed a structured pass through these ten areas using explanations and scenario-based practice. This records learning progress, not a claim of production administration experience or AZ-104 certification.</p>
-<div class="grid">
-<div class="tile"><h3>Identity &amp; access</h3><p>Microsoft Entra ID, MFA, Conditional Access, groups and Azure RBAC.</p></div>
-<div class="tile"><h3>Security</h3><p>Defender, Microsoft Sentinel, security alerts and automated response concepts.</p></div>
-<div class="tile"><h3>Networking</h3><p>VNets, subnets, NSGs, VPN Gateway, ExpressRoute and network troubleshooting.</p></div>
-<div class="tile"><h3>Application services</h3><p>Azure App Service, API Management and application delivery concepts.</p></div>
-<div class="tile"><h3>Storage &amp; databases</h3><p>Blob Storage, Azure Files, redundancy, access tiers, Azure SQL and Cosmos DB.</p></div>
-<div class="tile"><h3>Compute</h3><p>Virtual Machines, Functions, containers, availability zones and scaling.</p></div>
-<div class="tile"><h3>Monitoring</h3><p>Azure Monitor, Application Insights, Log Analytics and Network Watcher.</p></div>
-<div class="tile"><h3>Governance &amp; cost</h3><p>Azure Policy, management groups, resource locks, budgets and Advisor.</p></div>
-<div class="tile"><h3>Backup &amp; recovery</h3><p>Azure Backup, Recovery Services vaults, Site Recovery, RPO, RTO and failover.</p></div>
-<div class="tile"><h3>Architecture scenarios</h3><p>Combining identity, networking, security, availability, storage and recovery decisions.</p></div>
-</div>
-<div class="note" style="margin-top:16px">Current stage: preparing for AZ-104 with mixed scenario questions and diagnostic mocks. Certification has not yet been achieved; practical evidence will be added only after each lab is completed and validated.</div>
-</section>
-<section>
-<div class="eyebrow">Completed practical lab · 01</div>
-<h2>Identity &amp; access management with Entra ID and Azure RBAC</h2>
-<p>Configured group-based access for a fictional HR department in an Azure lab. The objective was to manage permissions centrally and apply least privilege at resource-group scope.</p>
-<div class="case-meta">
-<div class="meta"><small>Platform</small><strong>Microsoft Azure</strong></div>
-<div class="meta"><small>Identity</small><strong>Microsoft Entra ID</strong></div>
-<div class="meta"><small>Access model</small><strong>Security group + Azure RBAC</strong></div>
-<div class="meta"><small>Resource group</small><strong>HR-Lab-RG · UK South</strong></div>
-</div>
-<div class="case-block">
-<h3>Objective</h3>
-<p>Provide HR users with read-only visibility of resources in a dedicated resource group without granting unnecessary management permissions.</p>
-</div>
-<div class="case-block">
-<h3>Implementation</h3>
-<ol class="steps">
-<li>Created a test Entra ID user, Sarah Jones.</li>
-<li>Created the security group <strong>HR Department</strong> with assigned membership and added Sarah.</li>
-<li>Created the Azure resource group <strong>HR-Lab-RG</strong> in UK South.</li>
-<li>Opened Access control (IAM) on the resource group and assigned the <strong>Reader</strong> role to the HR Department group.</li>
-<li>Reviewed the role assignment and confirmed that HR Department appeared with Reader at the HR-Lab-RG scope.</li>
-</ol>
-</div>
-<div class="case-block">
-<h3>Security reasoning</h3>
-<div class="grid">
-<div class="tile"><h3>Reader</h3><p>Allows users to view resources and settings, but not create, update or delete resources.</p></div>
-<div class="tile"><h3>Contributor</h3><p>Can manage resources, but does not by itself grant permission to assign Azure roles.</p></div>
-<div class="tile"><h3>Group-based access</h3><p>Assigning the role to a group makes access easier to administer as people join or leave the department.</p></div>
-</div>
-<p style="margin-top:14px">The Reader role was selected because the HR scenario required visibility rather than resource administration. A user's department alone is not a reason to grant broader permissions; access should reflect their actual duties.</p>
-</div>
-<div class="case-block">
-<h3>Troubleshooting approach considered</h3>
-<p>Worked through a hypothetical access-denied scenario for a new HR user. The first check was whether the user was a member of the HR Department group. If membership was correct, the next checks would be the group's role assignment, its scope and permission propagation, followed by confirming the correct Entra tenant.</p>
-</div>
-<div class="result"><strong>Outcome:</strong> The Entra ID user and security group were created, and the Reader role assignment was visible in the resource group's IAM role assignments. This confirms the configuration was made; an end-user sign-in test or an observed permission-denial test was not performed during this session.</div>
-<div class="case-block">
-<h3>Evidence and next validation</h3>
-<p>Screenshots of the group membership, resource group and IAM role assignment will be added after review and redaction of account-specific details. A future validation step is to test the effective permissions using a controlled test-user sign-in.</p>
-</div>
-</section>
-<section id="invoice-extractor">
-<div class="eyebrow">Hands-on Azure project · 02</div>
-<h2>Azure Invoice Extractor</h2>
+<div class="eyebrow">Hands-on Azure project · December 2026</div>
+<h1>Azure Invoice Extractor</h1>
 <div class="status">Working prototype · End-to-end workflow tested</div>
-<p>Building a small document-processing application that uses Azure AI Document Intelligence to read supplier invoices and send the extracted information to Google Sheets. The aim is to reduce manual invoice entry while keeping the workflow simple and low-cost for a development project.</p>
+<p>A document-processing application that uses Azure AI Document Intelligence to read supplier invoices, extract key information and send the reviewed results to Google Sheets. Built as a practical cloud and Python project to explore document automation.</p>
+<div class="tags">
+<span class="tag">Microsoft Azure</span><span class="tag">Azure AI Document Intelligence</span><span class="tag">Python</span><span class="tag">Google Sheets API</span><span class="tag">OAuth 2.0</span><span class="tag">PDF processing</span>
+</div>
+</header>
+<section id="invoice-extractor">
+<h2>Project overview</h2>
+<p>The application accepts an invoice, extracts structured fields using Azure's prebuilt invoice model, allows the user to review and edit the results, and then submits the confirmed record to Google Sheets.</p>
 <div class="case-meta">
 <div class="meta"><small>Cloud service</small><strong>Azure AI Document Intelligence · F0</strong></div>
-<div class="meta"><small>Application</small><strong>Python 3.14</strong></div>
+<div class="meta"><small>Application</small><strong>Python 3.14 · Streamlit</strong></div>
 <div class="meta"><small>Input tested</small><strong>PDF invoice</strong></div>
-<div class="meta"><small>Output</small><strong>Google Sheets API</strong></div>
+<div class="meta"><small>Output</small><strong>Google Sheets API / CSV export</strong></div>
 </div>
 <div class="case-block">
 <h3>What has been implemented</h3>
 <ol class="steps">
-<li>Created an Azure Document Intelligence resource using the F0 free tier.</li>
-<li>Configured a local Python virtual environment and installed the Azure Document Intelligence SDK.</li>
-<li>Connected the Python application to Azure using endpoint and key settings held locally, rather than publishing credentials.</li>
+<li>Created an Azure AI Document Intelligence resource using the F0 free tier.</li>
+<li>Built a local Python application with a Streamlit upload and review interface.</li>
+<li>Connected the application to Azure using endpoint and key settings stored locally.</li>
 <li>Used the prebuilt invoice model to extract supplier, invoice number, invoice and due dates, subtotal, VAT and total.</li>
-<li>Converted the extracted fields into structured data and tested a local CSV export.</li>
-<li>Enabled the Google Sheets API, configured desktop OAuth authentication and successfully appended the test invoice to a Google spreadsheet.</li>
+<li>Added an editable review step before the extracted information is confirmed.</li>
+<li>Integrated Google Sheets using desktop OAuth authentication and successfully appended a test invoice.</li>
+<li>Added duplicate detection and CSV export for the invoice records.</li>
 </ol>
 </div>
 <div class="case-block">
 <h3>Technologies and integration</h3>
-<div class="tags"><span class="tag">Microsoft Azure</span><span class="tag">Document Intelligence</span><span class="tag">Python</span><span class="tag">Google Sheets API</span><span class="tag">OAuth 2.0</span><span class="tag">PDF processing</span></div>
+<div class="tags">
+<span class="tag">Microsoft Azure</span><span class="tag">Document Intelligence</span><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">Google Sheets API</span><span class="tag">OAuth 2.0</span>
+</div>
 </div>
 <div class="result"><strong>Validated result:</strong> The end-to-end workflow has been tested locally: invoice upload and extraction, editable review, Google Sheets submission, duplicate detection and CSV export. Fictional test data was used; no production invoices or customer data were involved.</div>
 <div class="case-block">
 <h3>Application screenshots</h3>
-<p>The screenshots below show the working application, the extracted invoice fields and the confirmed record in Google Sheets.</p>
+<p>The screenshots show the working application, the extracted invoice fields ready for review, and the confirmed record in Google Sheets.</p>
 <figure style="margin:18px 0 26px">
 <img src="https://raw.githubusercontent.com/Jazblue/JaseDocumentIntelligence/main/jase1document.PNG" alt="Jase Document Intelligence invoice upload interface" style="display:block;width:100%;max-width:760px;height:auto;margin:0 auto;border:1px solid #d9e1ea;border-radius:10px">
 <figcaption style="text-align:center;margin-top:8px;color:#64748b;font-size:.9rem">1. Invoice processing interface</figcaption>
 </figure>
 <figure style="margin:24px 0 30px">
 <img src="https://raw.githubusercontent.com/Jazblue/JaseDocumentIntelligence/main/jase2document.PNG" alt="Extracted invoice information displayed for review" style="display:block;width:100%;max-width:1040px;height:auto;margin:0 auto;border:1px solid #d9e1ea;border-radius:10px;box-shadow:0 4px 18px rgba(15,23,42,.10)">
-<figcaption style="text-align:center;margin-top:8px;color:#64748b;font-size:.9rem">2. Extracted invoice information — enlarged to make the fields easier to read</figcaption>
+<figcaption style="text-align:center;margin-top:8px;color:#64748b;font-size:.9rem">2. Extracted invoice information — enlarged for readability</figcaption>
 </figure>
 <figure style="margin:18px 0 10px">
-<img src="https://raw.githubusercontent.com/Jazblue/JaseDocumentIntelligence/main/jase3documentgooglesheets.PNG" alt="Confirmed invoice record in Google Sheets" style="display:block;width:100%;max-width:760px;height:auto;margin:0 auto;border:1px solid #d9e1ea;border-radius:10px">
+<img src="https://raw.githubusercontent.com/Jazblue/JaseDocumentIntelligence/main/jase3documentgooglesheets.PNG" alt="Confirmed invoice record saved to Google Sheets" style="display:block;width:100%;max-width:760px;height:auto;margin:0 auto;border:1px solid #d9e1ea;border-radius:10px">
 <figcaption style="text-align:center;margin-top:8px;color:#64748b;font-size:.9rem">3. Invoice record saved to Google Sheets</figcaption>
 </figure>
 <p style="margin-top:20px"><a href="https://github.com/Jazblue/JaseDocumentIntelligence" target="_blank" rel="noopener noreferrer">View the source code and project README on GitHub</a></p>
 </div>
+<div class="note">This is a learning and portfolio prototype, not a production accounts-payable system. Azure credentials and Google OAuth tokens are kept locally and are not included in the public repository.</div>
 </section>
-<section>
-<h2>Next practical investigations</h2>
-<p>These are planned exercises, not completed work. Each will be documented with evidence and findings after it has been carried out and checked.</p>
-<div class="grid">
-<div class="tile"><div class="state">Planned · 02</div><h3>Failed sign-in investigation</h3><p>Review Microsoft Entra sign-in information and work out why an authentication attempt failed.</p></div>
-<div class="tile"><div class="state">Planned · 03</div><h3>Virtual machine connectivity</h3><p>Work through a connectivity fault using IP settings, DNS, network security groups and routing.</p></div>
-<div class="tile"><div class="state">Planned · 04</div><h3>Monitoring an Azure resource</h3><p>Use Azure Monitor and diagnostic information to identify and investigate a service issue.</p></div>
-<div class="tile"><div class="state">Planned · 05</div><h3>Windows support scenario</h3><p>Investigate a realistic workstation problem using built-in Windows tools and a structured fault-finding process.</p></div>
-</div>
-</section>
-<section>
-<h2>My troubleshooting method</h2>
-<ol class="steps">
-<li><strong>Identify:</strong> clarify the symptoms and reproduce or confirm the issue.</li>
-<li><strong>Assess impact:</strong> establish who or what is affected and the urgency.</li>
-<li><strong>Investigate:</strong> gather logs, configuration details and other relevant evidence.</li>
-<li><strong>Test:</strong> make one controlled change at a time and assess the result.</li>
-<li><strong>Verify and document:</strong> confirm the service works and record the cause, resolution and any follow-up.</li>
-</ol>
-<div class="note">Each case study will distinguish between configuration completed, results actually tested and further validation still required. Lab resources and costs will be kept small and controlled.</div>
-</section>
-<section>
-<h2>Next steps</h2>
-<p>Move into AZ-104 diagnostic mocks, review weaker topics and complete further small Azure labs. Planned practical work includes investigating Entra sign-in failures, troubleshooting VM connectivity, configuring monitoring and testing recovery options. Each exercise will be marked as completed only after the configuration and outcome have been checked.</p>
-</section>
-<div class="footer">Azure &amp; Cloud Troubleshooting · Practical learning and evidence by Jason Harvey.</div>
-</main></body></html>
+<div class="footer">Azure Invoice Extractor · Practical cloud project by Jason Harvey.</div>
+</main>
+</body>
+</html>
