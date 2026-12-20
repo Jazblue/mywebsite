@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A practical Azure AI Document Intelligence invoice extraction project built with Python and Google Sheets integration by Jason Harvey.">
+<link rel="canonical" href="https://jazblue.github.io/mywebsite/AzureTroubleshooting.html">
+<title>Azure Invoice Extractor | Jason Harvey</title>
+<style>
+:root{--ink:#172033;--muted:#5d687b;--blue:#2563eb;--pale:#eff6ff;--line:#dbe3ee;--paper:#fff;--bg:#f6f8fc;--green:#166534}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Segoe UI',Arial,sans-serif}
+.wrap{max-width:1000px;margin:auto;padding:28px 22px 64px}.back{display:inline-block;margin:4px 0 22px;color:var(--blue);font-weight:600;text-decoration:none}
+header,section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:28px;margin-top:20px}
+.eyebrow{color:var(--blue);font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15;margin:8px 0 12px}h2{font-size:1.45rem;margin:0 0 14px}h3{font-size:1.05rem;margin:0 0 8px}p{color:var(--muted);margin:0 0 14px}
+.status{display:inline-block;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:99px;padding:4px 12px;font-size:.85rem;font-weight:700;margin:5px 0 12px}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tag{background:var(--pale);color:#1d4ed8;border-radius:7px;padding:5px 10px;font-size:.85rem;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.tile{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:17px}.tile p{font-size:.94rem;margin:0}.tile .state{font-size:.78rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.04em;margin-bottom:7px}.steps{padding-left:22px;color:var(--muted)}.steps li{margin:8px 0}.note{background:#eff6ff;border-left:4px solid #3b82f6;padding:14px 16px;border-radius:8px;color:#1e40af}
+.case-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.meta{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px}.meta small{display:block;color:var(--muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.04em;font-weight:700}.meta strong{display:block;margin-top:3px;font-size:.94rem}.case-block{margin-top:22px}.case-block p:last-child{margin-bottom:0}.result{border-left:4px solid #16a34a;background:#f0fdf4;padding:14px 16px;border-radius:8px;color:#166534}.footer{margin-top:26px;text-align:center;color:var(--muted);font-size:.9rem}
+@media(max-width:600px){header,section{padding:21px}.wrap{padding:18px 14px 44px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<a class="back" href="index.html">← Back to portfolio</a>
+<header>
+<div class="eyebrow">Hands-on Azure project · December 2026</div>
+<h1>Azure Invoice Extractor</h1>
+<div class="status">Working prototype · End-to-end workflow tested</div>
+<p>A document-processing application that uses Azure AI Document Intelligence to read supplier invoices, extract key information and send the reviewed results to Google Sheets. Built as a practical cloud and Python project to explore document automation.</p>
+<div class="tags">
+<span class="tag">Microsoft Azure</span><span class="tag">Azure AI Document Intelligence</span><span class="tag">Python</span><span class="tag">Google Sheets API</span><span class="tag">OAuth 2.0</span><span class="tag">PDF processing</span>
+</div>
+</header>
+<section id="invoice-extractor">
+<h2>Project overview</h2>
+<p>The application accepts an invoice, extracts structured fields using Azure's prebuilt invoice model, allows the user to review and edit the results, and then submits the confirmed record to Google Sheets.</p>
+<div class="case-meta">
+<div class="meta"><small>Cloud service</small><strong>Azure AI Document Intelligence · F0</strong></div>
+<div class="meta"><small>Application</small><strong>Python 3.14 · Streamlit</strong></div>
+<div class="meta"><small>Input tested</small><strong>PDF invoice</strong></div>
+<div class="meta"><small>Output</small><strong>Google Sheets API / CSV export</strong></div>
+</div>
+<div class="case-block">
+<h3>What has been implemented</h3>
+<ol class="steps">
+<li>Created an Azure AI Document Intelligence resource using the F0 free tier.</li>
+<li>Built a local Python application with a Streamlit upload and review interface.</li>
+<li>Connected the application to Azure using endpoint and key settings stored locally.</li>
+<li>Used the prebuilt invoice model to extract supplier, invoice number, invoice and due dates, subtotal, VAT and total.</li>
+<li>Added an editable review step before the extracted information is confirmed.</li>
+<li>Integrated Google Sheets using desktop OAuth authentication and successfully appended a test invoice.</li>
+<li>Added duplicate detection and CSV export for the invoice records.</li>
+</ol>
+</div>
+<div class="case-block">
+<h3>Technologies and integration</h3>
+<div class="tags">
+<span class="tag">Microsoft Azure</span><span class="tag">Document Intelligence</span><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">Google Sheets API</span><span class="tag">OAuth 2.0</span>
+</div>
+</div>
+<div class="result"><strong>Validated result:</strong> The end-to-end workflow has been tested locally: invoice upload and extraction, editable review, Google Sheets submission, duplicate detection and CSV export. Fictional test data was used; no production invoices or customer data were involved.</div>
+<div class="case-block">
+<h3>Application screenshots</h3>
+<p>The screenshots show the working application, the extracted invoice fields ready for review, and the confirmed record in Google Sheets.</p>
+<figure style="margin:18px 0 26px">
+<img src="https://raw.githubusercontent.com/Jazblue/JaseDocumentIntelligence/main/jase1document.PNG" alt="Jase Document Intelligence invoice upload interface" style="display:block;width:100%;max-width:760px;height:auto;margin:0 auto;border:1px solid #d9e1ea;border-radius:10px">
+<figcaption style="text-align:center;margin-top:8px;color:#64748b;font-size:.9rem">1. Invoice processing interface</figcaption>
+</figure>
+<figure style="margin:24px 0 30px">
+<img src="https://raw.githubusercontent.com/Jazblue/JaseDocumentIntelligence/main/jase2document.PNG" alt="Extracted invoice information displayed for review" style="display:block;width:100%;max-width:1040px;height:auto;margin:0 auto;border:1px solid #d9e1ea;border-radius:10px;box-shadow:0 4px 18px rgba(15,23,42,.10)">
+<figcaption style="text-align:center;margin-top:8px;color:#64748b;font-size:.9rem">2. Extracted invoice information — enlarged for readability</figcaption>
+</figure>
+<figure style="margin:18px 0 10px">
+<img src="https://raw.githubusercontent.com/Jazblue/JaseDocumentIntelligence/main/jase3documentgooglesheets.PNG" alt="Confirmed invoice record saved to Google Sheets" style="display:block;width:100%;max-width:760px;height:auto;margin:0 auto;border:1px solid #d9e1ea;border-radius:10px">
+<figcaption style="text-align:center;margin-top:8px;color:#64748b;font-size:.9rem">3. Invoice record saved to Google Sheets</figcaption>
+</figure>
+<p style="margin-top:20px"><a href="https://github.com/Jazblue/JaseDocumentIntelligence" target="_blank" rel="noopener noreferrer">View the source code and project README on GitHub</a></p>
+</div>
+<div class="note">This is a learning and portfolio prototype, not a production accounts-payable system. Azure credentials and Google OAuth tokens are kept locally and are not included in the public repository.</div>
+</section>
+<div class="footer">Azure Invoice Extractor · Practical cloud project by Jason Harvey.</div>
+</main>
+</body>
+</html>
