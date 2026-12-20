@@ -100,7 +100,7 @@ header,section{background:var(--paper);border:1px solid var(--line);border-radiu
 <section id="invoice-extractor">
 <div class="eyebrow">Hands-on Azure project · 02</div>
 <h2>Azure Invoice Extractor</h2>
-<div class="status">In progress · First end-to-end PDF test successful</div>
+<div class="status">Working prototype · End-to-end workflow tested</div>
 <p>Building a small document-processing application that uses Azure AI Document Intelligence to read supplier invoices and send the extracted information to Google Sheets. The aim is to reduce manual invoice entry while keeping the workflow simple and low-cost for a development project.</p>
 <div class="case-meta">
 <div class="meta"><small>Cloud service</small><strong>Azure AI Document Intelligence · F0</strong></div>
@@ -123,10 +123,23 @@ header,section{background:var(--paper);border:1px solid var(--line);border-radiu
 <h3>Technologies and integration</h3>
 <div class="tags"><span class="tag">Microsoft Azure</span><span class="tag">Document Intelligence</span><span class="tag">Python</span><span class="tag">Google Sheets API</span><span class="tag">OAuth 2.0</span><span class="tag">PDF processing</span></div>
 </div>
-<div class="result"><strong>Validated result:</strong> A fictional test invoice was analysed by Azure and its extracted supplier, invoice number, dates and financial totals were successfully written to the Google Sheets invoice register. No production invoices or customer data were used in the test.</div>
+<div class="result"><strong>Validated result:</strong> The end-to-end workflow has been tested locally: invoice upload and extraction, editable review, Google Sheets submission, duplicate detection and CSV export. Fictional test data was used; no production invoices or customer data were involved.</div>
 <div class="case-block">
-<h3>Next development steps</h3>
-<p>Add a simple upload interface for PDF and JPG files, improve validation and error handling, and add duplicate-invoice protection. JPG processing and the upload interface are planned work and have not yet been validated.</p>
+<h3>Application screenshots</h3>
+<p>The screenshots below show the working application, the extracted invoice fields and the confirmed record in Google Sheets.</p>
+<figure style="margin:18px 0 26px">
+<img src="https://raw.githubusercontent.com/Jazblue/JaseDocumentIntelligence/main/jase1document.PNG" alt="Jase Document Intelligence invoice upload interface" style="display:block;width:100%;max-width:760px;height:auto;margin:0 auto;border:1px solid #d9e1ea;border-radius:10px">
+<figcaption style="text-align:center;margin-top:8px;color:#64748b;font-size:.9rem">1. Invoice processing interface</figcaption>
+</figure>
+<figure style="margin:24px 0 30px">
+<img src="https://raw.githubusercontent.com/Jazblue/JaseDocumentIntelligence/main/jase2document.PNG" alt="Extracted invoice information displayed for review" style="display:block;width:100%;max-width:1040px;height:auto;margin:0 auto;border:1px solid #d9e1ea;border-radius:10px;box-shadow:0 4px 18px rgba(15,23,42,.10)">
+<figcaption style="text-align:center;margin-top:8px;color:#64748b;font-size:.9rem">2. Extracted invoice information — enlarged to make the fields easier to read</figcaption>
+</figure>
+<figure style="margin:18px 0 10px">
+<img src="https://raw.githubusercontent.com/Jazblue/JaseDocumentIntelligence/main/jase3documentgooglesheets.PNG" alt="Confirmed invoice record in Google Sheets" style="display:block;width:100%;max-width:760px;height:auto;margin:0 auto;border:1px solid #d9e1ea;border-radius:10px">
+<figcaption style="text-align:center;margin-top:8px;color:#64748b;font-size:.9rem">3. Invoice record saved to Google Sheets</figcaption>
+</figure>
+<p style="margin-top:20px"><a href="https://github.com/Jazblue/JaseDocumentIntelligence" target="_blank" rel="noopener noreferrer">View the source code and project README on GitHub</a></p>
 </div>
 </section>
 <section>
